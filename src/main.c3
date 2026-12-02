@@ -1,13 +1,15 @@
 module aoc_2026;
 import std;
 import day01;
+import day02;
 
-alias SolutionFn = fn any(String input);
+alias SolutionFn = fn long(String input);
 
 alias Solution = Pair{SolutionFn, SolutionFn};
 
 const Solution[] TABLE = {
 	{ &day01::part1, &day01::part2 },
+	{ &day02::part1, &day02::part2 },
 };
 
 fn int main(String[] args)
@@ -20,14 +22,14 @@ fn int main(String[] args)
 
 	if (solution.first != null) @pool()
 	{
-		io::print("Part 1: ");
-		io::printn(solution.first(input));
+		long answer = solution.first(input);
+		io::printfn("Part 1: %d", answer);
 	};
 
 	if (solution.second != null) @pool()
 	{
-		io::print("Part 2: ");
-		io::printn(solution.second(input));
+		long answer = solution.second(input);
+		io::printfn("Part 2: %d", answer);
 	};
 
 	return 0;
