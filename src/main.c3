@@ -2,6 +2,7 @@ module aoc_2026;
 import std;
 import day01;
 import day02;
+import day03;
 
 alias SolutionFn = fn long(String input);
 
@@ -10,6 +11,7 @@ alias Solution = Pair{SolutionFn, SolutionFn};
 const Solution[] TABLE = {
 	{ &day01::part1, &day01::part2 },
 	{ &day02::part1, &day02::part2 },
+	{ &day03::part1, &day03::part2 },
 };
 
 fn int main(String[] args)
