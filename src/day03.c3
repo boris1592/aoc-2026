@@ -1,5 +1,4 @@
 module day03;
-import std;
 
 fn void parse(String input, bool[200][200]* map, int* width, int* height)
 {

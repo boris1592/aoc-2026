@@ -1,5 +1,4 @@
 module day02;
-import std;
 
 fn long mod6(char color)
 {
