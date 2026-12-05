@@ -4,6 +4,7 @@ import day01;
 import day02;
 import day03;
 import day04;
+import day05;
 
 alias SolutionFn = fn long(String input);
 
@@ -14,6 +15,7 @@ const Solution[] TABLE = {
 	{ &day02::part1, &day02::part2 },
 	{ &day03::part1, &day03::part2 },
 	{ &day04::part1, &day04::part2 },
+	{ &day05::part1, &day05::part2 },
 };
 
 fn int main(String[] args)
