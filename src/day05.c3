@@ -107,14 +107,14 @@ fn void search_part1(HashSet{long}* visited, long* result, Button[] buttons, lon
 	}
 }
 
-fn long part1(String input)
+fn String part1(String input)
 {
 	Button[] buttons = parse_input(input);
 	HashSet{long} numbers;
 	numbers.tinit();
 	long answer;
 	search_part1(&numbers, &answer, buttons, 0, 3);
-	return answer;
+	return string::tformat("%d", answer);
 }
 
 fn void search_part2(HashSet{long}* visited, long* result, Button[] buttons, long number)
@@ -132,12 +132,12 @@ fn void search_part2(HashSet{long}* visited, long* result, Button[] buttons, lon
 	}
 }
 
-fn long part2(String input)
+fn String part2(String input)
 {
 	Button[] buttons = parse_input(input);
 	HashSet{long} numbers;
 	numbers.tinit();
 	long answer;
 	search_part2(&numbers, &answer, buttons, 0);
-	return answer;
+	return string::tformat("%d", answer);
 }

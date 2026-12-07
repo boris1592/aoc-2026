@@ -24,7 +24,7 @@ fn int find_min_cost(String target)
 	return target.len;
 }
 
-fn long part1(String input)
+fn String part1(String input)
 {
 	long total;
 	Splitter splitter = input.tokenize("\n");
@@ -34,10 +34,10 @@ fn long part1(String input)
 		total += find_min_cost(line);
 	}
 
-	return total;
+	return string::tformat("%d", total);
 }
 
-fn long part2(String input)
+fn String part2(String input)
 {
 	DString str;
 	str.tinit();
@@ -45,5 +45,5 @@ fn long part2(String input)
 	Splitter splitter = input.tokenize("\n");
 	while (!splitter.at_end()) str.append_string(splitter.next()!!);
 
-	return find_min_cost(str.str_view());
+	return string::tformat("%d", find_min_cost(str.str_view()));
 }

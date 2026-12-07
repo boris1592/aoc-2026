@@ -21,14 +21,14 @@ fn long next_pos(long pos, long mod)
 	return new_pos;
 }
 
-fn long part1(String input)
+fn String part1(String input)
 {
 	long pos;
 	foreach (char c : input) pos = next_pos(pos, mod6(c));
-	return pos;
+	return string::tformat("%d", pos);
 }
 
-fn long part2(String input)
+fn String part2(String input)
 {
 	int[6] count;
 	foreach (char c : input) count[mod6(c)]++;
@@ -48,5 +48,5 @@ fn long part2(String input)
 		pos = best_pos;
 	}
 
-	return pos;
+	return string::tformat("%d", pos);
 }

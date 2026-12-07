@@ -7,7 +7,7 @@ import day04;
 import day05;
 import day06;
 
-alias SolutionFn = fn long(String input);
+alias SolutionFn = fn String(String input);
 
 alias Solution = Pair{SolutionFn, SolutionFn};
 
@@ -30,14 +30,14 @@ fn int main(String[] args)
 
 	if (solution.first != null) @pool()
 	{
-		long answer = solution.first(input);
-		io::printfn("Part 1: %d", answer);
+		String answer = solution.first(input);
+		io::printfn("Part 1: %s", answer);
 	};
 
 	if (solution.second != null) @pool()
 	{
-		long answer = solution.second(input);
-		io::printfn("Part 2: %d", answer);
+		String answer = solution.second(input);
+		io::printfn("Part 2: %s", answer);
 	};
 
 	return 0;

@@ -7,7 +7,7 @@ fn int compare_asc(IntPair p1, IntPair p2) => p1.second - p2.second;
 
 fn int compare_desc(IntPair p1, IntPair p2) => p2.second - p1.second;
 
-macro long solve(String input, compare)
+macro String solve(String input, compare)
 {
 	HashMap{int, int} counts;
 	counts.tinit();
@@ -32,9 +32,9 @@ macro long solve(String input, compare)
 	long answer = 1;
 	for (int i = 0; i < 3; i++) answer *= entries[i].first;
 
-	return answer;
+	return string::tformat("%d", answer);
 }
 
-fn long part1(String input) => solve(input, &compare_desc);
+fn String part1(String input) => solve(input, &compare_desc);
 
-fn long part2(String input) => solve(input, &compare_asc);
+fn String part2(String input) => solve(input, &compare_asc);

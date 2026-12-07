@@ -12,7 +12,7 @@ fn void parse(String input, bool[200][200]* map, int* width, int* height)
 	}
 }
 
-fn long part1(String input)
+fn String part1(String input)
 {
 	bool[200][200] map;
 	int width, height;
@@ -34,10 +34,10 @@ fn long part1(String input)
 		}
 	}
 
-	return answer;
+	return string::tformat("%d", answer);
 }
 
-fn long part2(String input)
+fn String part2(String input)
 {
 	bool[200][200] map;
 	int width, height;
@@ -73,5 +73,5 @@ fn long part2(String input)
 		}
 	}
 
-	return answer;
+	return string::tformat("%d", answer);
 }

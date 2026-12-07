@@ -51,7 +51,7 @@ fn void bfs(HashMap{int, IntHashSet}* g, HashMap{int, int}* d, int from)
 	}
 }
 
-fn long part1(String input)
+fn String part1(String input)
 {
 	HashMap{int, IntHashSet} g = parse(input);
 
@@ -81,7 +81,7 @@ fn long part1(String input)
 			break;
 		}
 
-		if (ok) return k;
+		if (ok) return string::tformat("%d", k);
 	}
 
 	unreachable();
@@ -104,7 +104,7 @@ fn int[2] mutate(int[2] orig, int side, int transpose, int flipx, int flipy)
 	return orig;
 }
 
-fn long part2(String input)
+fn String part2(String input)
 {
 	HashMap{int, IntHashSet} g = parse(input);
 
@@ -227,8 +227,8 @@ fn long part2(String input)
 				if (dy12 * scale == target_dy12 && dx12 * scale == target_dx12 && dy13 * scale == target_dy13
 					&& dy13 * scale == target_dy13)
 				{
-					io::printfn(
-						"Part 2: %d,%d",
+					return string::tformat(
+						"%d,%d",
 						(target_mut[0] - anchors_mut[0][0]) * scale + TARGETS[0][0],
 						(target_mut[1] - anchors_mut[0][1]) * scale + TARGETS[0][1],
 					);
@@ -237,5 +237,5 @@ fn long part2(String input)
 		}
 	}
 
-	return 0;
+	unreachable();
 }
