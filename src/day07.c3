@@ -61,6 +61,7 @@ fn void calculate(HashMap{String, Position}* positions, String curr)
 	}
 }
 
+// This one sparks joy
 fn String part1(String input)
 {
 	HashMap{String, Position} positions;
@@ -123,4 +124,5 @@ fn String part1(String input)
 	return string::tformat("%d,%d", pos.pos[0], pos.pos[1]);
 }
 
+// This one does not spark joy
 fn String part2(String input) => "Can we have at least one year WITHOUT z3 ?";
