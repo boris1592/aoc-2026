@@ -8,6 +8,7 @@ import day05;
 import day06;
 import day07;
 import day08;
+import day09;
 
 alias SolutionFn = fn String(String input);
 
@@ -22,6 +23,7 @@ const Solution[] TABLE = {
 	{ &day06::part1, &day06::part2 },
 	{ &day07::part1, &day07::part2 },
 	{ &day08::part1, &day08::part2 },
+	{ &day09::part1, &day09::part2 },
 };
 
 fn int main(String[] args)
@@ -32,13 +34,13 @@ fn int main(String[] args)
 	int day           = args[1].to_int()!!;
 	Solution solution = TABLE[day - 1];
 
-	if (solution.first != null) @pool()
+	@pool()
 	{
 		String answer = solution.first(input);
 		io::printfn("Part 1: %s", answer);
 	};
 
-	if (solution.second != null) @pool()
+	@pool()
 	{
 		String answer = solution.second(input);
 		io::printfn("Part 2: %s", answer);
