@@ -22,12 +22,12 @@ fn Button parse(String s)
 {
 	switch
 	{
-		case s == "[oct]": return { .kind = OCTAL };
-		case s == "[bksp]": return { .kind = POP };
+		case s == "[oct]":     return { .kind = OCTAL };
+		case s == "[bksp]":    return { .kind = POP };
 		case s.contains("->"): return { .kind = REPLACE, .num1 = s[1..1].to_int()!!, .num2 = s[4..4].to_int()!! };
-		case s.contains("*"): return { .kind = MULTIPLY, .num1 = s[2..s.len - 2].to_int()!! };
-		case s.contains("/"): return { .kind = DIVIDE, .num1 = s[2..s.len - 2].to_int()!! };
-		default: return { .kind = PUSH, .num1 = s[1..s.len - 2].to_int()!! };
+		case s.contains("*"):  return { .kind = MULTIPLY, .num1 = s[2..s.len - 2].to_int()!! };
+		case s.contains("/"):  return { .kind = DIVIDE, .num1 = s[2..s.len - 2].to_int()!! };
+		default:               return { .kind = PUSH, .num1 = s[1..s.len - 2].to_int()!! };
 	}
 }
 
@@ -50,10 +50,10 @@ fn long act(long input, Button btn)
 {
 	switch (btn.kind)
 	{
-		case PUSH: return (input * 10) + btn.num1;
-		case POP: return input / 10;
+		case PUSH:     return (input * 10) + btn.num1;
+		case POP:      return input / 10;
 		case MULTIPLY: return input * btn.num1;
-		case DIVIDE: return input / btn.num1;
+		case DIVIDE:   return input / btn.num1;
 
 		case REPLACE:
 			char[32] digits;

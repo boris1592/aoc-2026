@@ -10,7 +10,7 @@ fn long mod6(char color)
 		case 'g': return 3;
 		case 'b': return 4;
 		case 'v': return 5;
-		default: unreachable("bad color");
+		default:  unreachable("bad color");
 	}
 }
 

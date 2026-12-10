@@ -11,7 +11,7 @@ macro char choose(bool up, bool down, bool left, bool right)
 		case up && !down && !left && right: return 'L';
 		case !up && down && left && !right: return '7';
 		case !up && down && !left && right: return 'F';
-		default: return 0;
+		default:                            return 0;
 	}
 }
 
@@ -25,7 +25,7 @@ macro cost(char cell)
 		case '7': return 7;
 		case 'L': return 11;
 		case 'J': return 13;
-		default: return 0;
+		default:  return 0;
 	}
 }
 
